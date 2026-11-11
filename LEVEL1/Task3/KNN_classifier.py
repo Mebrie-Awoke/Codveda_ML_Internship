@@ -33,7 +33,7 @@ def main():
         raise FileNotFoundError(f"Dataset not found: {DATA_PATH}")
 
     # Load and clean the whitespace-separated dataset.
-    df = pd.read_csv(DATA_PATH, sep=r"\\s+", header=None, names=COLUMNS)
+    df = pd.read_csv(DATA_PATH, sep=r"\s+", header=None, names=COLUMNS)
     df = df.apply(pd.to_numeric, errors="coerce")
     df = df.drop_duplicates().dropna(subset=[TARGET])
 
@@ -74,10 +74,10 @@ def main():
     print(f"Class boundaries (MEDV): {lower:.2f}, {upper:.2f}")
     print(f"Accuracy: {accuracy_score(y_test, predictions):.2%}")
 
-    print("\\nConfusion Matrix (Low, Medium, High):")
+    print("\nConfusion Matrix (Low, Medium, High):")
     print(confusion_matrix(y_test, predictions, labels=CLASS_NAMES))
 
-    print("\\nClassification Report:")
+    print("\nClassification Report:")
     print(
         classification_report(
             y_test, predictions, labels=CLASS_NAMES,
