@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import pandas as pd
-from scipy.sparse import save_npz
+from scipy.sparse import csr_matrix, save_npz
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -58,8 +58,8 @@ X_train_processed = preprocessor.fit_transform(X_train)
 X_test_processed = preprocessor.transform(X_test)
 
 # Store feature matrices efficiently as compressed sparse files.
-save_npz(OUTPUT_DIR / "X_train.npz", X_train_processed.tocsr())
-save_npz(OUTPUT_DIR / "X_test.npz", X_test_processed.tocsr())
+save_npz(OUTPUT_DIR / "X_train.npz", csr_matrix(X_train_processed))
+save_npz(OUTPUT_DIR / "X_test.npz", csr_matrix(X_test_processed))
 y_train.to_csv(OUTPUT_DIR / "y_train.csv", index=False)
 y_test.to_csv(OUTPUT_DIR / "y_test.csv", index=False)
 pd.Series(preprocessor.get_feature_names_out()).to_csv(
@@ -70,7 +70,7 @@ print("\nPreprocessing completed.")
 print("Training samples:", X_train_processed.shape[0])
 print("Testing samples:", X_test_processed.shape[0])
 print("Processed features:", X_train_processed.shape[1])
-print("Training date range:", X.loc[train_mask].index.min(), "to", split_date)
+print("Last training date:", df.loc[train_mask, "date"].max().date())
 print("Test starts on:", pd.Timestamp(split_date).date())
 print("Remaining missing values:", df.isna().sum().sum())
 print("Output directory:", OUTPUT_DIR)
