@@ -1,59 +1,42 @@
 # Level 1 – Task 1: Data Preprocessing
 
 ## Overview
-This project focuses on preparing raw stock market data for machine learning using Python, Pandas, and Scikit-learn.
+Preprocess stock market data for machine learning using Python, Pandas, and Scikit-learn.
 
 ## Dataset
-- **Records:** 497,472
-- **Features:** 7
-- **Stocks:** 505
-- **Period:** 2014–2017
+- 497,472 rows and 7 columns
+- 505 stock symbols
+- Date range: 2014–2017
 
-## Tasks Performed
-1. **Data Cleaning:** Identified and handled missing values.
-2. **Categorical Encoding:** Applied One-Hot Encoding to stock symbols.
-3. **Feature Scaling:** Used StandardScaler to standardize numerical features.
-4. **Data Splitting:** Divided the dataset into 80% training and 20% testing sets using chronological order.
+## Steps Performed
+1. Converted dates and removed rows with missing required values.
+2. Extracted year, month, and day-of-week features.
+3. One-hot encoded stock symbols.
+4. Standardized numerical features with `StandardScaler`.
+5. Split data chronologically by unique dates (80% train, 20% test).
+6. Fit preprocessing transformations on training data only.
 
-## Technologies
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- SciPy
+## Target
+The current script uses the same-day `close` price as a demonstration target. This is suitable for demonstrating preprocessing, but it is **not a leakage-safe forecasting setup** because same-day high/low prices may not be known before the close. A forecasting model should use a future target (for example, next-day close) and only information available at prediction time.
 
-## Project Structure
-```text
-Task1/
-├── Data/
-│   └── 2) Stock Prices Data Set.csv
-├── processed/
-│   ├── X_train.npz
-│   ├── X_test.npz
-│   ├── y_train.csv
-│   ├── y_test.csv
-│   └── feature_names.csv
-└── Data_preprocess.py
-```
-
-## How to Run
-
+## Run
 Install dependencies:
 
 ```bash
 pip install pandas numpy scipy scikit-learn
 ```
 
-Run the preprocessing script:
+From this directory, run:
 
 ```bash
 python Data_preprocess.py
 ```
 
 ## Output
-The processed training and testing datasets are saved in the `processed/` directory, ready for machine learning model development.
-
----
+Generated files are saved in `processed/`:
+- `X_train.npz`, `X_test.npz`
+- `y_train.csv`, `y_test.csv`
+- `feature_names.csv`
 
 **Internship:** Codveda Technologies  
 **Level:** 1  
