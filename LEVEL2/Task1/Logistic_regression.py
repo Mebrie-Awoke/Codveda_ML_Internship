@@ -73,7 +73,7 @@ def main():
         )
 
     y = LabelEncoder().fit_transform(y_raw.astype(str).str.strip())
-    X = data.replace(r"^\\s*$", np.nan, regex=True)
+    X = data.replace(r"^\s*$", np.nan, regex=True)
     numeric_features = X.select_dtypes(include=["number"]).columns.tolist()
     categorical_features = X.select_dtypes(exclude=["number"]).columns.tolist()
 
