@@ -1,35 +1,35 @@
 # Level 2 – Task 2: Decision Tree Classifier
 
-## Overview
-Build a Decision Tree classifier to predict the species of an Iris flower.
-
 ## Dataset
-Scikit-learn's built-in Iris dataset:
-- 150 samples
-- 4 numeric features: sepal length, sepal width, petal length, and petal width
-- 3 classes: setosa, versicolor, and virginica
+Uses the supplied Codveda archive file `1) iris.csv`. Copy it into this task's `Data/` folder and rename it to `iris.csv`.
 
-No separate download is required.
+- 150 flower samples
+- Four numeric measurements
+- `species` is the classification target (setosa, versicolor, virginica)
 
-## Steps Performed
-1. Loaded the Iris dataset.
-2. Split the data into stratified training and testing sets.
-3. Used cross-validation on the training set to select tree settings.
-4. Controlled overfitting using maximum depth, minimum leaf size, and cost-complexity pruning (`ccp_alpha`).
-5. Evaluated the selected model using accuracy, confusion matrix, and precision/recall/F1.
-6. Displayed feature importances and saved a tree visualization.
+## Steps
+1. Loads the local Iris CSV and separates measurements from the species target.
+2. Creates a stratified 80/20 train/test split.
+3. Uses 5-fold cross-validation on the training set to tune the tree.
+4. Controls overfitting using tree depth, leaf size, and cost-complexity pruning.
+5. Reports accuracy, confusion matrix, precision, recall, F1, and feature importances.
+6. Saves `decision_tree.png`.
+
+## Folder structure
+```
+Task2/
+├── Data/
+│   └── iris.csv
+├── Decision_tree.py
+└── README.md
+```
 
 ## Run
-From this directory:
-
 ```bash
 python Decision_tree.py
 ```
 
-Install dependencies from the repository root with `pip install -r LEVEL2/requirements.txt`.
-
-## Output
-The script prints the best parameters and test metrics. It saves the visualization as `decision_tree.png`.
+Install dependencies from the repository root: `pip install -r LEVEL2/requirements.txt`.
 
 **Internship:** Codveda Technologies  
 **Level:** 2  
