@@ -35,7 +35,7 @@ Use Python 3.10–3.12. From the repository root:
 
 ```bash
 python -m venv .venv
-.venv\\Scripts\\activate
+.venv\Scripts\activate
 pip install -r LEVEL3/requirements.txt
 ```
 
